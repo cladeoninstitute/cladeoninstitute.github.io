@@ -92,6 +92,21 @@ code { font-size: 0.9em; background: var(--panel); padding: 0.1em 0.3em; border-
 .hero h1 { font-size: clamp(2.3rem, 5vw, 3.6rem); max-width: 18ch; }
 .hero .lede { font-size: 1.25rem; max-width: 40rem; color: var(--muted); }
 .hero .actions { display: flex; gap: 0.75rem; margin-top: 1.75rem; flex-wrap: wrap; }
+/* Home banner with photo. Image paths are set on the element in index.html.
+   The gradient darkens the left side so white text stays readable. */
+.hero--photo {
+  position: relative; color: #fff; border-bottom: 0;
+  padding: 7rem 0 6rem; min-height: 32rem; display: flex; align-items: center;
+  background:
+    linear-gradient(90deg, rgba(10, 24, 20, 0.82) 0%, rgba(10, 24, 20, 0.55) 45%, rgba(10, 24, 20, 0.15) 100%),
+    var(--hero-wide) center 35% / cover no-repeat;
+}
+.hero--photo .wrap { width: 100%; }
+.hero--photo .lede { color: rgba(255, 255, 255, 0.92); }
+.hero--photo .btn-ghost { color: #fff; border-color: rgba(255, 255, 255, 0.85); }
+.hero--photo .btn-ghost:hover { background: rgba(255, 255, 255, 0.12); }
+.hero--photo h1 { text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35); }
+
 .section { padding: 3.5rem 0; border-bottom: 1px solid var(--line); }
 .section h2 { margin-top: 0; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
@@ -137,6 +152,12 @@ code { font-size: 0.9em; background: var(--panel); padding: 0.1em 0.3em; border-
   body { font-size: 1rem; }
   .wrap { padding: 0 1.15rem; }
   .hero { padding: 2.75rem 0 2.5rem; }
+  .hero--photo {
+    padding: 4rem 0 3.25rem; min-height: 0;
+    background:
+      linear-gradient(180deg, rgba(10, 24, 20, 0.55) 0%, rgba(10, 24, 20, 0.80) 100%),
+      var(--hero-phone) center / cover no-repeat;
+  }
   .hero .lede { font-size: 1.1rem; }
   .hero .actions { flex-direction: column; }
   .hero .actions .btn { text-align: center; padding: 0.85rem; }
