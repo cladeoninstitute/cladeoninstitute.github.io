@@ -10,7 +10,7 @@ description: >-
 
 # --- Organization details (used in the footer, Support, and Contact pages) ---
 legal_name: Cladeon Institute
-ein: "XX-XXXXXXX"            # TODO: replace with Cladeon's EIN
+ein: "42-4282708"            # TODO: replace with Cladeon's EIN
 email: cladeoninstitute@cladeoninstitute.org
 github_org: cladeoninstitute
 
