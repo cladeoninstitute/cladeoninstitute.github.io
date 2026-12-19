@@ -23,8 +23,7 @@ givebutter_library: |
   async
   src="https://widgets.givebutter.com/latest.umd.cjs?acct=DCqdgxXW904LgfWW&p=other"
   ></script>
-givebutter_widget_id: 
-  <givebutter-widget id="LvNWdW"></givebutter-widget>
+givebutter_widget_id: "LvNWdW"
 givebutter_campaign_url: "https://givebutter.com/untitled-campaign-qwbkoe"  # TODO: link to your Givebutter campaign page (fallback)
 
 # --- URL settings ---
