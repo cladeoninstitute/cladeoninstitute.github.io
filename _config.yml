@@ -29,7 +29,7 @@ givebutter_campaign_url: "https://givebutter.com/untitled-campaign-qwbkoe"  # TO
 # --- URL settings ---
 # Org site at https://<org>.github.io -> leave baseurl empty.
 # If you later add a custom domain, put it in a CNAME file and set url below.
-url: ""
+url: "https://cladeoninstitute.org"
 baseurl: ""
 
 # --- Navigation (order shown in the header) ---
