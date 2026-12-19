@@ -9,6 +9,7 @@ permalink: /research/
 
 - **Ecology**: how environment, behavior, and interactions between species, including hosts and their microbes, shape living communities.
 - **Evolution**: how species and their partnerships originate and change over deep time.
+- **Symbiosis**: how close partnerships between species form, persist, and shape both partners.
 
 ## Projects
 
