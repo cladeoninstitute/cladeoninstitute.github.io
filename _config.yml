@@ -18,9 +18,13 @@ github_org: cladeoninstitute
 # Widget docs: https://docs.givebutter.com/widgets/getting-started
 # 1. Paste the library <script> Givebutter gives you into givebutter_library below.
 # 2. Paste the widget ID from Sharing -> Widgets into givebutter_widget_id.
-givebutter_library: ""       # TODO: e.g. the full <script ...></script> tag from Givebutter
+givebutter_library: |
+  <script
+  async
+  src="https://widgets.givebutter.com/latest.umd.cjs?acct=DCqdgxXW904LgfWW&p=other"
+  ></script>
 givebutter_widget_id: ""     # TODO: e.g. "abc123"
-givebutter_campaign_url: ""  # TODO: link to your Givebutter campaign page (fallback)
+givebutter_campaign_url: "https://givebutter.com/untitled-campaign-qwbkoe"  # TODO: link to your Givebutter campaign page (fallback)
 
 # --- URL settings ---
 # Org site at https://<org>.github.io -> leave baseurl empty.
