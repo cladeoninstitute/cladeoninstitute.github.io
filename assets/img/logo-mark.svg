@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Cladeon placeholder mark">
+  <!-- Placeholder mark: replace with the final Dickinsonia/phylogeny logo (same file name). -->
+  <g fill="none" stroke="#2f5d50" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="32" cy="32" rx="18" ry="26"/>
+    <path d="M32 54 V12"/>
+    <path d="M32 44 L22 38 M32 44 L42 38"/>
+    <path d="M32 34 L20 28 M32 34 L44 28"/>
+    <path d="M32 24 L23 18 M32 24 L41 18"/>
+  </g>
+</svg>

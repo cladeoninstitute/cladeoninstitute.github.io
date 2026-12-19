@@ -1,0 +1,156 @@
+/* Cladeon Institute — site styles
+   Plain CSS, no build step. Colors are defined once here; change --accent to rebrand. */
+
+/* Self-hosted fonts (no requests to Google). Files from the Fontsource npm packages
+   @fontsource/source-serif-4 and @fontsource/source-sans-3 (https://fontsource.org),
+   SIL Open Font License 1.1 — see assets/fonts/LICENSE-*.txt.
+   @font-face syntax per https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face */
+@font-face { font-family: "Source Serif 4"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/source-serif-4-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-style: italic; font-weight: 400; font-display: swap;
+  src: url("../fonts/source-serif-4-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("../fonts/source-serif-4-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/source-sans-3-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("../fonts/source-sans-3-latin-600-normal.woff2") format("woff2"); }
+
+:root {
+  --ink: #1d2422;
+  --muted: #5b6763;
+  --paper: #fbfaf6;
+  --panel: #f1efe7;
+  --line: #dcd8cb;
+  --accent: #2f5d50;       /* deep teal-green; swap for the logo color */
+  --accent-ink: #ffffff;
+  --serif: "Source Serif 4", Georgia, serif;
+  --sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --wrap: 68rem;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.0625rem/1.65 var(--sans);
+}
+img { max-width: 100%; height: auto; }
+a { color: var(--accent); text-underline-offset: 0.15em; }
+a:hover { text-decoration-thickness: 2px; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance; }
+p, li { overflow-wrap: break-word; }   /* long emails/URLs wrap instead of overflowing on phones */
+h1 { font-size: clamp(2rem, 4vw, 2.75rem); margin: 0 0 0.5rem; }
+h2 { font-size: 1.6rem; margin: 2.5rem 0 0.75rem; }
+h3 { font-size: 1.2rem; margin: 1.75rem 0 0.5rem; }
+code { font-size: 0.9em; background: var(--panel); padding: 0.1em 0.3em; border-radius: 3px; }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 1.5rem; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--paper); padding: 0.5rem; z-index: 10; }
+
+/* Header */
+.site-header { border-bottom: 1px solid var(--line); background: var(--paper); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.5rem; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--ink); }
+.brand-word { font-family: var(--serif); font-size: 1.35rem; font-weight: 600; }
+.site-nav { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
+.site-nav a { color: var(--ink); text-decoration: none; font-size: 0.98rem; }
+.site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--accent); }
+.site-nav a.btn { color: var(--accent-ink); }
+.nav-toggle, .nav-toggle-label { display: none; }
+
+@media (max-width: 52rem) {
+  .header-inner { min-height: 3.75rem; }
+  .nav-toggle-label {
+    display: block; cursor: pointer; font-weight: 600; padding: 0.55rem 0.9rem;
+    border: 1px solid var(--line); border-radius: 4px; user-select: none;
+  }
+  .nav-toggle-label::after { content: " ☰"; }
+  .nav-toggle:checked + .nav-toggle-label::after { content: " ✕"; }
+  .site-nav { display: none; width: 100%; flex-direction: column; align-items: stretch; gap: 0; padding-bottom: 1rem; }
+  .site-nav a { padding: 0.8rem 0.25rem; border-top: 1px solid var(--line); font-size: 1.05rem; }
+  .site-nav a.btn { margin-top: 0.75rem; text-align: center; padding: 0.8rem; border-top: 0; }
+  .nav-toggle:checked ~ .site-nav { display: flex; }
+}
+/* Keyboard users: show where focus is */
+.nav-toggle:focus-visible + .nav-toggle-label, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Buttons */
+.btn {
+  display: inline-block; background: var(--accent); color: var(--accent-ink);
+  padding: 0.7rem 1.3rem; border-radius: 4px; text-decoration: none; font-weight: 600;
+}
+.btn:hover { filter: brightness(1.1); }
+.btn-small { padding: 0.4rem 0.9rem; font-size: 0.92rem; }
+.btn-ghost { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+
+/* Home */
+.hero { padding: 5rem 0 4rem; border-bottom: 1px solid var(--line); }
+.hero h1 { font-size: clamp(2.3rem, 5vw, 3.6rem); max-width: 18ch; }
+.hero .lede { font-size: 1.25rem; max-width: 40rem; color: var(--muted); }
+.hero .actions { display: flex; gap: 0.75rem; margin-top: 1.75rem; flex-wrap: wrap; }
+.section { padding: 3.5rem 0; border-bottom: 1px solid var(--line); }
+.section h2 { margin-top: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 1.4rem 1.5rem; }
+.card h3 { margin-top: 0; }
+.card p { margin-bottom: 0; color: var(--muted); }
+
+/* Pages */
+.page { padding: 3.5rem 1.5rem 4.5rem; }
+.page-header { max-width: 44rem; margin-bottom: 2rem; }
+.lede { font-size: 1.2rem; color: var(--muted); margin: 0; }
+.kicker { font-size: 0.92rem; color: var(--muted); margin: 0 0 0.5rem; }
+.prose { max-width: 44rem; }
+.prose ul { padding-left: 1.2rem; }
+.placeholder { background: var(--panel); border-left: 3px solid var(--accent); padding: 0.75rem 1rem; color: var(--muted); }
+
+/* People */
+.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1.5rem; margin: 1.5rem 0 2.5rem; max-width: none; }
+.person h3 { margin: 0.25rem 0 0; }
+.person .role { color: var(--muted); margin: 0; font-size: 0.95rem; }
+.person p { margin: 0.4rem 0 0; font-size: 0.97rem; }
+.avatar {
+  width: 5rem; height: 5rem; border-radius: 50%; background: var(--panel);
+  border: 1px solid var(--line); display: grid; place-items: center;
+  font-family: var(--serif); font-size: 1.5rem; color: var(--accent); object-fit: cover;
+}
+
+/* News list */
+.post-list { list-style: none; padding: 0; }
+.post-list li { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.post-list time { color: var(--muted); font-size: 0.92rem; display: block; }
+.post-list a { font-family: var(--serif); font-size: 1.25rem; text-decoration: none; }
+
+/* Footer */
+.site-footer { background: var(--panel); border-top: 1px solid var(--line); padding: 2.5rem 0 1.5rem; font-size: 0.94rem; color: var(--muted); }
+.footer-inner { display: grid; grid-template-columns: 2fr 1.5fr 1fr; gap: 2rem; }
+.footer-name { font-family: var(--serif); font-weight: 600; color: var(--ink); font-size: 1.1rem; margin-bottom: 0.25rem; }
+.footer-copy { margin-top: 1.5rem; font-size: 0.85rem; }
+@media (max-width: 40rem) { .footer-inner { grid-template-columns: 1fr; gap: 0.5rem; } }
+
+/* Phones */
+@media (max-width: 40rem) {
+  body { font-size: 1rem; }
+  .wrap { padding: 0 1.15rem; }
+  .hero { padding: 2.75rem 0 2.5rem; }
+  .hero .lede { font-size: 1.1rem; }
+  .hero .actions { flex-direction: column; }
+  .hero .actions .btn { text-align: center; padding: 0.85rem; }
+  .section { padding: 2.25rem 0; }
+  .cards { gap: 0.9rem; margin-top: 1rem; }
+  .card { padding: 1.1rem 1.2rem; }
+  .page { padding: 2.25rem 1.15rem 3rem; }
+  h2 { font-size: 1.4rem; margin-top: 2rem; }
+  /* People: photo beside name to save scrolling */
+  .people { gap: 1.25rem; }
+  .person { display: grid; grid-template-columns: 4rem 1fr; column-gap: 1rem; align-items: start; }
+  .person .avatar { width: 4rem; height: 4rem; font-size: 1.2rem; grid-row: span 3; }
+  .person h3 { margin-top: 0.2rem; }
+  /* Comfortable tap targets in the footer */
+  .site-footer a { display: inline-block; padding: 0.3rem 0; }
+  .post-list a { display: block; padding: 0.2rem 0; }
+}

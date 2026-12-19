@@ -1,0 +1,63 @@
+# Site settings for Cladeon Institute
+# Jekyll configuration reference: https://jekyllrb.com/docs/configuration/
+# GitHub Pages + Jekyll: https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll
+
+title: Cladeon Institute
+tagline: Independent research in ecology and evolution
+description: >-
+  Cladeon Institute is a scientist-run 501(c)(3) nonprofit supporting basic
+  research in ecology and evolution.
+
+# --- Organization details (used in the footer, Support, and Contact pages) ---
+legal_name: Cladeon Institute
+ein: "XX-XXXXXXX"            # TODO: replace with Cladeon's EIN
+email: cladeoninstitute@cladeoninstitute.org
+github_org: cladeoninstitute
+
+# --- Givebutter (see support.md) ---
+# Widget docs: https://docs.givebutter.com/widgets/getting-started
+# 1. Paste the library <script> Givebutter gives you into givebutter_library below.
+# 2. Paste the widget ID from Sharing -> Widgets into givebutter_widget_id.
+givebutter_library: ""       # TODO: e.g. the full <script ...></script> tag from Givebutter
+givebutter_widget_id: ""     # TODO: e.g. "abc123"
+givebutter_campaign_url: ""  # TODO: link to your Givebutter campaign page (fallback)
+
+# --- URL settings ---
+# Org site at https://<org>.github.io -> leave baseurl empty.
+# If you later add a custom domain, put it in a CNAME file and set url below.
+url: ""
+baseurl: ""
+
+# --- Navigation (order shown in the header) ---
+nav:
+  - title: About
+    url: /about/
+  - title: Research
+    url: /research/
+  # People page is hidden for now. To bring it back: uncomment the two lines
+  # below and set "published: true" at the top of people.html.
+  # - title: People
+  #   url: /people/
+  # Funding page is hidden for now (published: false in funding.md).
+  # - title: Funding
+  #   url: /funding/
+  - title: News
+    url: /news/
+  # Transparency page is hidden for now (published: false in transparency.md).
+  # - title: Transparency
+  #   url: /transparency/
+  - title: Contact
+    url: /contact/
+
+# --- Build settings ---
+markdown: kramdown
+permalink: /news/:year/:month/:title/
+plugins:
+  - jekyll-seo-tag
+  - jekyll-feed
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

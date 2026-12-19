@@ -1,0 +1,12 @@
+{% comment %}
+  Givebutter embed. Docs: https://docs.givebutter.com/widgets/getting-started
+  Shows the widget once givebutter_widget_id is set in _config.yml;
+  otherwise falls back to a link to the campaign page.
+{% endcomment %}
+{% if site.givebutter_widget_id != "" %}
+  <givebutter-widget id="{{ site.givebutter_widget_id }}"></givebutter-widget>
+{% elsif site.givebutter_campaign_url != "" %}
+  <p><a class="btn" href="{{ site.givebutter_campaign_url }}">Give through Givebutter</a></p>
+{% else %}
+  <p class="placeholder">Online giving is coming soon. Add your Givebutter widget ID in <code>_config.yml</code>.</p>
+{% endif %}

@@ -1,0 +1,16 @@
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <img src="{{ '/assets/img/logo-mark.svg' | relative_url }}" alt="" class="brand-mark" width="36" height="36">
+      <span class="brand-word">Cladeon Institute</span>
+    </a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Open menu">
+    <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">Menu</label>
+    <nav class="site-nav" aria-label="Main">
+      {% for item in site.nav %}
+        <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+      {% endfor %}
+      <a class="btn btn-small" href="{{ '/support/' | relative_url }}">Donate</a>
+    </nav>
+  </div>
+</header>

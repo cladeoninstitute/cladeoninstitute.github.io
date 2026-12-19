@@ -1,0 +1,17 @@
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-name">{{ site.legal_name }}</p>
+      <p>A 501(c)(3) nonprofit organization. EIN {{ site.ein }}.<br>
+      Contributions are tax-deductible to the extent allowed by law.</p>
+    </div>
+    <div>
+      <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+    </div>
+    <div>
+      <p><a href="{{ '/privacy/' | relative_url }}">Privacy</a><br>
+      <a href="{{ '/feed.xml' | relative_url }}">News feed</a></p>
+    </div>
+  </div>
+  <div class="wrap footer-copy">&copy; {{ site.time | date: '%Y' }} {{ site.legal_name }}</div>
+</footer>

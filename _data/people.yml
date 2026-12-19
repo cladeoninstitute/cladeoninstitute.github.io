@@ -1,0 +1,19 @@
+# People shown on the People page (currently hidden; see people.html).
+# No one is listed yet. Remember: this repo is public, so anything typed here
+# is visible on GitHub even while the page is hidden. Add people only when
+# you're ready for them to be public.
+#
+# To add someone, copy this block, remove the leading "# " from each line,
+# and fill it in. "photo" is optional: put the image in assets/img/people/
+# and give its file name; without a photo, initials are shown.
+# "group" is either "board" or "scientists".
+#
+# - name: Full Name, PhD
+#   initials: FN
+#   role: Title
+#   group: board
+#   photo: ""
+#   bio: One or two sentences.
+#   link: ""
+
+[]

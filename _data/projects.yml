@@ -1,0 +1,25 @@
+# Research projects shown on the Home and Research pages.
+# "featured: true" puts a project on the home page.
+
+- title: Origins of host–microbe symbiosis in hexacorals
+  featured: true
+  summary: >-
+    Stony corals, sea anemones, and zoanthids as a window into how
+    coevolutionary partnerships between animals and microbes first arose
+    hundreds of millions of years ago.
+  people: ""   # names of people on the project (optional)
+  link: ""
+
+- title: Project title
+  featured: true
+  summary: >-
+    TODO: one or two sentences on the question, the system, and why it matters.
+  people: ""
+  link: ""
+
+- title: Project title
+  featured: true
+  summary: >-
+    TODO: one or two sentences on the question, the system, and why it matters.
+  people: ""
+  link: ""

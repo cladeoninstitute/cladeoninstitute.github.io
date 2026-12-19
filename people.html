@@ -1,0 +1,32 @@
+---
+layout: page
+title: People
+lede: The scientists and directors behind Cladeon.
+permalink: /people/
+published: false   # hidden for now; set to true (and restore the menu item in _config.yml) to show it
+---
+
+{% assign groups = "board:Board of Directors,scientists:Scientists and Affiliates" | split: "," %}
+{% for g in groups %}
+  {% assign parts = g | split: ":" %}
+  {% assign members = site.data.people | where: "group", parts[0] %}
+  {% if members.size > 0 %}
+<h2>{{ parts[1] }}</h2>
+<div class="people">
+  {% for person in members %}
+  <div class="person">
+    {% if person.photo != "" %}
+    <img class="avatar" src="{{ '/assets/img/people/' | append: person.photo | relative_url }}" alt="{{ person.name }}">
+    {% else %}
+    <div class="avatar" aria-hidden="true">{{ person.initials }}</div>
+    {% endif %}
+    <h3>{% if person.link != "" %}<a href="{{ person.link }}">{{ person.name }}</a>{% else %}{{ person.name }}{% endif %}</h3>
+    <p class="role">{{ person.role }}</p>
+    {% if person.bio != "" %}<p>{{ person.bio }}</p>{% endif %}
+  </div>
+  {% endfor %}
+</div>
+  {% endif %}
+{% endfor %}
+
+{% comment %}Edit people in _data/people.yml{% endcomment %}

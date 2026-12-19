@@ -1,0 +1,64 @@
+---
+layout: default
+title: Home
+---
+<section class="hero">
+  <div class="wrap">
+    <h1>Science run by the scientists who do it.</h1>
+    <p class="lede">Cladeon Institute is an independent, scientist-run nonprofit for basic research in ecology and evolution. Researchers here set their own questions, and the Institute exists to support that work.</p>
+    <div class="actions">
+      <a class="btn" href="{{ '/support/' | relative_url }}">Support our research</a>
+      <a class="btn btn-ghost" href="{{ '/about/' | relative_url }}">How we work</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>What we do</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Research</h3>
+        <p>Basic science on how microbes and their hosts live together, and how those partnerships evolved.</p>
+      </div>
+      <div class="card">
+        <h3>Funding</h3>
+        <p>Grants to qualified researchers, inside or outside the Institute, for work that fits our mission.</p>
+      </div>
+      <div class="card">
+        <h3>Training</h3>
+        <p>Education, mentoring, and collaboration that bring new scientists into the field.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>Current research</h2>
+    <div class="cards">
+      {% assign featured = site.data.projects | where: "featured", true %}
+      {% for p in featured limit: 3 %}
+      <div class="card">
+        <h3>{{ p.title }}</h3>
+        <p>{{ p.summary }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    <p style="margin-top:1.5rem"><a href="{{ '/research/' | relative_url }}">All research &rarr;</a></p>
+  </div>
+</section>
+
+{% if site.posts.size > 0 %}
+<section class="section">
+  <div class="wrap">
+    <h2>News</h2>
+    <ul class="post-list">
+      {% for post in site.posts limit: 3 %}
+      <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>
+        <a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
