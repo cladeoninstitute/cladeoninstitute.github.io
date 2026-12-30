@@ -39,7 +39,8 @@ title: Home
     <div class="cards">
       {% assign featured = site.data.projects | where: "featured", true %}
       {% for p in featured limit: 3 %}
-      <div class="card">
+      <div class="card{% if p.image != "" and p.image %} card--photo{% endif %}">
+        {% if p.image != "" and p.image %}<img class="card-img" src="{{ '/assets/img/photos/' | append: p.image | relative_url }}" alt="{{ p.image_alt }}" loading="lazy" width="800" height="500">{% endif %}
         <h3>{{ p.title }}</h3>
         <p>{{ p.summary }}</p>
       </div>
