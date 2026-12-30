@@ -16,6 +16,10 @@ permalink: /research/
 {% for p in site.data.projects %}
 ### {{ p.title }}
 
+{% if p.image != "" and p.image %}
+<img class="project-img" src="{{ '/assets/img/photos/' | append: p.image | relative_url }}" alt="{{ p.image_alt }}" loading="lazy" width="800" height="500">
+{% endif %}
+
 {{ p.summary }}
 {% if p.people != "" %}<br>*People:* {{ p.people }}{% endif %}
 {% if p.link != "" %}<br>[More &rarr;]({{ p.link }}){% endif %}
