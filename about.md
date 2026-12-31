@@ -7,7 +7,7 @@ permalink: /about/
 
 ## Our mission
 
-Cladeon Institute was founded in 2026 by working scientists with research experience across the Americas, in microbial ecology, evolution, and field biology. We support basic research in ecology and evolution, along with the education, training, publishing, and collaboration that go with it. Cladeon is a South Dakota nonprofit corporation recognized as a 501(c)(3) public charity.
+Cladeon Institute was founded by working scientists with research experience across the Americas, in microbial ecology, evolution, and field biology. We support basic research in ecology and evolution, along with the education, training, publishing, and collaboration that go with it. Cladeon is a South Dakota nonprofit corporation recognized as a 501(c)(3) public charity.
 
 ## How we work
 
